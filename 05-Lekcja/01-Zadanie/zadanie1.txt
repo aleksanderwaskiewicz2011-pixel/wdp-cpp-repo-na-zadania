@@ -1,0 +1,51 @@
+KALKULATOR DWÓCH LICZB
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int pierwsza, druga;
+    char dzialanie;
+
+    cout << "Podaj pierwsza liczbe: ";
+    cin >> pierwsza;
+
+    cout << "Podaj druga liczbe: ";
+    cin >> druga;
+
+    cout << "Jakie dzialanie chcesz wykonac? (+, -, *, /, %): ";
+    cin >> dzialanie;
+
+    switch (dzialanie) {
+        case '+':
+            cout << "Wynik: " << pierwsza + druga;
+            break;
+
+        case '-':
+            cout << "Wynik: " << pierwsza - druga;
+            break;
+
+        case '*':
+            cout << "Wynik: " << pierwsza * druga;
+            break;
+
+        case '/':
+            if (druga == 0)
+                cout << "Nie mozna dzielic przez 0!";
+            else
+                cout << "Wynik: " << pierwsza / druga;
+            break;
+
+        case '%':
+            if (druga == 0)
+                cout << "Nie mozna wykonac modulo przez 0!";
+            else
+                cout << "Wynik: " << pierwsza % druga;
+            break;
+
+        default:
+            cout << "Podano niepoprawne dzialanie.";
+    }
+
+    return 0;
+}
