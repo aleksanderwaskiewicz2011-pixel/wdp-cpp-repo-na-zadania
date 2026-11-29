@@ -1,0 +1,83 @@
+KALKULATOR Z MENU
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 0, b = 0;
+    char dzialanie = '+';
+    int wybor;
+
+    do {
+        cout << "
+==== MENU ====
+";
+        cout << "1. Zmien pierwsza liczbe
+";
+        cout << "2. Zmien druga liczbe
+";
+        cout << "3. Wybierz dzialanie
+";
+        cout << "4. Pokaz wynik
+";
+        cout << "5. Wyjscie
+";
+        cout << "Twoj wybor: ";
+        cin >> wybor;
+
+        switch (wybor) {
+            case 1:
+                cout << "Podaj pierwsza liczbe: ";
+                cin >> a;
+                break;
+
+            case 2:
+                cout << "Podaj druga liczbe: ";
+                cin >> b;
+                break;
+
+            case 3:
+                cout << "Podaj dzialanie (+, -, *, /, %): ";
+                cin >> dzialanie;
+                break;
+
+            case 4:
+                switch (dzialanie) {
+                    case '+': cout << "Wynik: " << a + b; break;
+                    case '-': cout << "Wynik: " << a - b; break;
+                    case '*': cout << "Wynik: " << a * b; break;
+
+                    case '/':
+                        if (b == 0)
+                            cout << "Nie mozna dzielic przez 0!";
+                        else
+                            cout << "Wynik: " << a / b;
+                        break;
+
+                    case '%':
+                        if (b == 0)
+                            cout << "Nie mozna wykonac modulo przez 0!";
+                        else
+                            cout << "Wynik: " << a % b;
+                        break;
+
+                    default:
+                        cout << "Najpierw wybierz poprawne dzialanie.";
+                }
+                cout << endl;
+                break;
+
+            case 5:
+                cout << "Koniec programu.
+";
+                break;
+
+            default:
+                cout << "Nie ma takiej opcji.
+";
+        }
+
+    } while (wybor != 5);
+
+    return 0;
+}
