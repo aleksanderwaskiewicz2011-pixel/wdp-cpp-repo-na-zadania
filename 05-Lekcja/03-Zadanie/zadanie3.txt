@@ -1,0 +1,45 @@
+UPRAWNIENIA MIESZKANCA KROLESTWA
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int ranga;
+
+    cout << "Wybierz range (1-5): ";
+    cin >> ranga;
+
+    switch (ranga) {
+        case 5:
+            cout << "- Moze wydawac rozkazy
+";
+            [[fallthrough]];
+
+        case 4:
+            cout << "- Moze rozmawiac z wladca
+";
+            [[fallthrough]];
+
+        case 3:
+            cout << "- Moze wejsc do zamku
+";
+            cout << "- Moze przyjac giermka
+";
+            [[fallthrough]];
+
+        case 2:
+            cout << "- Moze wejsc na dziedziniec
+";
+            [[fallthrough]];
+
+        case 1:
+            cout << "- Moze oddac hold wladcy
+";
+            break;
+
+        default:
+            cout << "Nieprawidlowa ranga!";
+    }
+
+    return 0;
+}
